@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Registered user details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Order": {
+      "title": "Bakery Order",
+      "description": "Extracted customer order record",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "contactInfo": { "type": "string" },
+        "pickupDate": { "type": "string" },
+        "items": { "type": "array" },
+        "specialtyItems": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "isComplete": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["totalAmount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "#/entities/User",
+      "description": "User profiles by user ID"
+    },
+    "/orders/{orderId}": {
+      "schema": "#/entities/Order",
+      "description": "Orders collection"
+    }
+  }
+}

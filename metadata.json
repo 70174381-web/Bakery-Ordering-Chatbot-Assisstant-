@@ -1,0 +1,6 @@
+{
+  "name": "Vendel Bakes Assistant",
+  "description": "Warm, friendly AI order chatbot for Vendel Bakes with real-time structured order extraction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

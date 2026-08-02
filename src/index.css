@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-editorial-paper: #FAF9F6;
+  --color-editorial-ink: #2C2621;
+  --color-editorial-terracotta: #BF6A4E;
+  --color-editorial-blush: #E8D5D0;
+  --color-editorial-border: #E5E2DB;
+  --color-editorial-muted: #8C847F;
+}
+
+@layer base {
+  body {
+    background-color: #FAF9F6;
+    color: #2C2621;
+    font-family: var(--font-sans);
+  }
+}
