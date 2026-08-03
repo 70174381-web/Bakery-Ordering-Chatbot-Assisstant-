@@ -68,4 +68,4 @@ This project was built during the first session of the **Girls Who Yap Fellowshi
 
 ## License
 
-[Add a license if you'd like others to reuse this — e.g., MIT]
+![LICENSE]()
