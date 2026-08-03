@@ -68,4 +68,4 @@ This project was built during the first session of the **Girls Who Yap Fellowshi
 
 ## License
 
-![LICENSE]()
+![LICENSE](https://github.com/70174381-web/Bakery-Ordering-Chatbot-Assisstant-/blob/main/LICENSE)
