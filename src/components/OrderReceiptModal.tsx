@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Printer, Sparkles, CheckCircle2, FileSpreadsheet, ExternalLink, Loader2, Calendar, Mail, CheckSquare } from 'lucide-react';
+import { X, Printer, Sparkles, CheckCircle2, FileSpreadsheet, ExternalLink, Loader2, Calendar, Mail, CheckSquare, ShieldCheck, Lock } from 'lucide-react';
 import { PastOrder } from '../types';
 import { CATEGORY_PRICE_MAP } from '../data/menuData';
 import { getCachedAccessToken, signInWithGoogle, getCurrentUser } from '../lib/firebase';
@@ -24,6 +24,8 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
   const [exportMessage, setExportMessage] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
 
+  const currentUser = getCurrentUser();
+
   if (!isOpen || !order) return null;
 
   const handlePrint = () => {
@@ -33,6 +35,7 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
   const getAuthorizedToken = async () => {
     let token = getCachedAccessToken();
     if (!token) {
+      setExportMessage('Authenticating as Bakery Admin via Google...');
       const res = await signInWithGoogle();
       token = res.accessToken;
     }
@@ -47,7 +50,7 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
       const token = await getAuthorizedToken();
       const res = await appendOrderToGoogleSheet(token, order);
       setExportSuccessUrl(res.spreadsheetUrl);
-      setExportMessage('Logged to Google Sheets!');
+      setExportMessage('Logged to Master Order Log on Google Sheets!');
     } catch (err: any) {
       console.error("Sheets export error:", err);
       setExportError(err.message || 'Failed to sync order to Google Sheets.');
@@ -251,47 +254,61 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
 
         {/* Actions */}
         <div className="p-4 bg-[#FAF9F6] border-t border-[#E5E2DB] flex flex-col gap-3">
-          {/* Workspace Quick Tools */}
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={handleAddToCalendar}
-              disabled={isExporting}
-              className="py-2 px-3 bg-white hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
-              title="Add pickup reminder to Google Calendar"
-            >
-              <Calendar className="w-3.5 h-3.5 text-[#BF6A4E]" />
-              <span>Calendar</span>
-            </button>
+          {/* Admin Workspace Quick Tools Section */}
+          <div className="p-2.5 bg-white border border-[#E5E2DB] space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-sans uppercase font-bold tracking-wider text-[#8C847F]">
+              <span className="flex items-center gap-1 text-[#2C2621]">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                <span>Bakery Admin Tools (Google Auth)</span>
+              </span>
+              {currentUser ? (
+                <span className="text-emerald-700 font-semibold">Admin Active</span>
+              ) : (
+                <span className="text-amber-700 font-semibold">Admin Auth Required</span>
+              )}
+            </div>
 
-            <button
-              onClick={handleSendGmail}
-              disabled={isExporting}
-              className="py-2 px-3 bg-white hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
-              title="Send order receipt via Gmail"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#BF6A4E]" />
-              <span>Gmail</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={handleAddToCalendar}
+                disabled={isExporting}
+                className="py-1.5 px-2.5 bg-[#FAF9F6] hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
+                title="Admin tool: Add pickup reminder to Google Calendar"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#BF6A4E]" />
+                <span>Calendar</span>
+              </button>
 
-            <button
-              onClick={handleCreateTask}
-              disabled={isExporting}
-              className="py-2 px-3 bg-white hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
-              title="Add kitchen baking task to Google Tasks"
-            >
-              <CheckSquare className="w-3.5 h-3.5 text-[#BF6A4E]" />
-              <span>Google Tasks</span>
-            </button>
+              <button
+                onClick={handleSendGmail}
+                disabled={isExporting}
+                className="py-1.5 px-2.5 bg-[#FAF9F6] hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
+                title="Admin tool: Send order receipt via Gmail"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#BF6A4E]" />
+                <span>Gmail</span>
+              </button>
 
-            <button
-              onClick={handleExportToSheets}
-              disabled={isExporting}
-              className="py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-sans text-[10px] uppercase tracking-widest font-bold flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
-              title="Export order line items to Google Sheets"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-200" />
-              <span>Google Sheets</span>
-            </button>
+              <button
+                onClick={handleCreateTask}
+                disabled={isExporting}
+                className="py-1.5 px-2.5 bg-[#FAF9F6] hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
+                title="Admin tool: Add kitchen baking task to Google Tasks"
+              >
+                <CheckSquare className="w-3.5 h-3.5 text-[#BF6A4E]" />
+                <span>Google Tasks</span>
+              </button>
+
+              <button
+                onClick={handleExportToSheets}
+                disabled={isExporting}
+                className="py-1.5 px-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-sans text-[10px] uppercase tracking-widest font-bold flex items-center justify-center gap-1.5 transition-colors shadow-2xs disabled:opacity-50"
+                title="Admin tool: Export order line items to Google Sheets"
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-200" />
+                <span>Google Sheets</span>
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -300,7 +317,7 @@ export const OrderReceiptModal: React.FC<OrderReceiptModalProps> = ({
               className="py-2.5 px-4 bg-white hover:bg-[#E8D5D0]/40 text-[#2C2621] font-sans text-[10px] uppercase tracking-widest font-bold border border-[#E5E2DB] flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
             >
               <Printer className="w-3.5 h-3.5 text-[#8C847F]" />
-              <span>Print</span>
+              <span>Print Receipt</span>
             </button>
 
             <button

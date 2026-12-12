@@ -1,5 +1,6 @@
 import React from 'react';
-import { Cake, Code2, History, Sparkles, ChefHat, FileSpreadsheet, Cloud } from 'lucide-react';
+import { Cake, Code2, History, Sparkles, ShieldCheck } from 'lucide-react';
+import { getCurrentUser } from '../lib/firebase';
 
 interface NavbarProps {
   onOpenMenu: () => void;
@@ -16,6 +17,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenWorkspaceHub,
   activeOrderCount,
 }) => {
+  const adminUser = getCurrentUser();
+
   return (
     <header className="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E2DB] px-4 lg:px-12 py-3.5">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -31,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </h1>
             </div>
             <p className="text-[10px] tracking-[0.18em] font-sans text-[#8C847F] uppercase font-medium hidden sm:block">
-              Artisanal Confectionery — Chat Support
+              Artisanal Confectionery — Customer Ordering
             </p>
           </div>
         </div>
@@ -49,12 +52,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenWorkspaceHub}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-none bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition-all shadow-2xs"
-            id="google-workspace-hub-button"
-            title="Manage Google Workspace & Cloud Integrations"
+            className={`flex items-center gap-1.5 px-3 py-2 rounded-none font-semibold transition-all shadow-2xs ${
+              adminUser
+                ? 'bg-emerald-800 hover:bg-emerald-900 text-white'
+                : 'bg-[#2C2621] hover:bg-[#BF6A4E] text-white'
+            }`}
+            id="admin-portal-button"
+            title="Bakery Admin Portal & Workspace Management"
           >
-            <Cloud className="w-3.5 h-3.5 text-emerald-200" />
-            <span className="hidden md:inline">Google Workspace</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+            <span className="hidden md:inline">
+              {adminUser ? 'Admin Portal (Active)' : 'Admin Portal'}
+            </span>
           </button>
 
           <button
@@ -73,11 +82,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenJsonInspector}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-none bg-[#2C2621] hover:bg-[#BF6A4E] text-white font-semibold transition-all shadow-2xs"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-none bg-white hover:bg-[#E8D5D0]/40 text-[#2C2621] border border-[#E5E2DB] font-semibold transition-all shadow-2xs"
             id="json-schema-inspector-button"
             title="Inspect backend JSON schema payload"
           >
-            <Code2 className="w-3.5 h-3.5 text-[#E8D5D0]" />
+            <Code2 className="w-3.5 h-3.5 text-[#8C847F]" />
             <span className="hidden sm:inline">JSON</span>
           </button>
         </div>

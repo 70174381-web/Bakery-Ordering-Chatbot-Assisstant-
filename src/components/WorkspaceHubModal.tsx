@@ -10,7 +10,9 @@ import {
   CheckCircle2,
   AlertCircle,
   ExternalLink,
-  Flame
+  Flame,
+  ShieldCheck,
+  Lock
 } from 'lucide-react';
 import { signInWithGoogle, signOutGoogle, getCachedAccessToken, getCurrentUser, initAuthListener } from '../lib/firebase';
 import { exportAllOrdersToGoogleSheet } from '../lib/google-sheets';
@@ -68,7 +70,7 @@ export const WorkspaceHubModal: React.FC<WorkspaceHubModalProps> = ({
       setAccessToken(res.accessToken);
       if (res.user.email) setEmailAddress(res.user.email);
     } catch (err: any) {
-      setActionError(err.message || 'Google sign in failed.');
+      setActionError(err.message || 'Google Admin sign in failed.');
     } finally {
       setIsLoggingIn(false);
     }
@@ -166,15 +168,18 @@ export const WorkspaceHubModal: React.FC<WorkspaceHubModalProps> = ({
         {/* Header */}
         <div className="bg-[#FAF9F6] p-5 border-b border-[#E5E2DB] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-[#BF6A4E] text-white">
-              <Flame className="w-5 h-5" />
+            <div className="p-2.5 bg-[#2C2621] text-amber-300">
+              <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#2C2621]">
-                Google Workspace & Firebase Hub
+              <h2 className="font-serif text-lg font-bold text-[#2C2621] flex items-center gap-2">
+                <span>Bakery Admin Portal</span>
+                <span className="text-[10px] font-sans px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 uppercase tracking-widest font-bold">
+                  Admin Google Auth
+                </span>
               </h2>
               <p className="text-[10px] font-sans uppercase tracking-widest text-[#8C847F] font-bold">
-                Calendar • Gmail • Tasks • Sheets • Firestore
+                Google Workspace (Calendar • Gmail • Tasks • Sheets) & Firestore Management
               </p>
             </div>
           </div>
@@ -215,29 +220,29 @@ export const WorkspaceHubModal: React.FC<WorkspaceHubModalProps> = ({
 
         {/* Body Content */}
         <div className="p-6 overflow-y-auto flex-1 space-y-5">
-          {/* User Auth Bar */}
-          <div className="p-4 border border-[#E5E2DB] bg-[#FAF9F6] flex items-center justify-between">
+          {/* Admin Auth Bar */}
+          <div className="p-4 border border-[#E5E2DB] bg-[#FAF9F6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             {user ? (
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                <ShieldCheck className="w-6 h-6 text-emerald-600 shrink-0" />
                 <div>
                   <p className="text-xs font-serif font-bold text-[#2C2621]">
-                    Authenticated as {user.displayName || user.email}
+                    Bakery Admin Authenticated: <span className="text-[#BF6A4E]">{user.displayName || user.email}</span>
                   </p>
                   <p className="text-[10px] text-[#8C847F]">
-                    Connected to Firebase Auth & Google Workspace APIs
+                    Google Workspace APIs (Sheets, Calendar, Gmail, Tasks) unlocked for admin management.
                   </p>
                 </div>
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <AlertCircle className="w-5 h-5 text-amber-600" />
+                <Lock className="w-6 h-6 text-amber-600 shrink-0" />
                 <div>
                   <p className="text-xs font-serif font-bold text-[#2C2621]">
-                    Google Workspace Not Authorized
+                    Admin Sign-In Required for Google Workspace
                   </p>
                   <p className="text-[10px] text-[#8C847F]">
-                    Sign in to enable direct Gmail notifications, Google Calendar scheduling, and Tasks creation.
+                    Google Authentication is reserved exclusively for the Bakery Admin/Manager account.
                   </p>
                 </div>
               </div>
@@ -246,19 +251,19 @@ export const WorkspaceHubModal: React.FC<WorkspaceHubModalProps> = ({
             {user ? (
               <button
                 onClick={handleSignOut}
-                className="px-3 py-1.5 bg-white border border-[#E5E2DB] hover:bg-[#E8D5D0]/30 text-[#2C2621] text-xs font-sans uppercase tracking-wider font-semibold transition-all flex items-center gap-1.5"
+                className="px-3.5 py-2 bg-white border border-[#E5E2DB] hover:bg-rose-50 text-rose-800 text-xs font-sans uppercase tracking-wider font-semibold transition-all flex items-center gap-1.5 shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                Sign Out
+                Sign Out Admin
               </button>
             ) : (
               <button
                 onClick={handleSignIn}
                 disabled={isLoggingIn}
-                className="px-4 py-2 bg-[#BF6A4E] hover:bg-[#2C2621] text-white text-xs font-sans uppercase tracking-wider font-bold transition-all shadow-2xs flex items-center gap-2 disabled:opacity-50"
+                className="px-4 py-2.5 bg-[#2C2621] hover:bg-[#BF6A4E] text-white text-xs font-sans uppercase tracking-wider font-bold transition-all shadow-2xs flex items-center gap-2 disabled:opacity-50 shrink-0"
               >
-                {isLoggingIn ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
-                <span>Authorize Google Services</span>
+                {isLoggingIn ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />}
+                <span>Admin Google Sign-In</span>
               </button>
             )}
           </div>

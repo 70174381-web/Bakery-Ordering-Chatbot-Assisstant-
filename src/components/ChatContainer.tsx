@@ -86,41 +86,44 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
       </div>
 
       {/* Messages Thread */}
-      <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-6 bg-[#FAF9F6]/40">
+      <div className="flex-1 p-5 sm:p-6 overflow-y-auto space-y-6 bg-[#FAF9F6] bg-[radial-gradient(#E5E2DB_1px,transparent_1px)] [background-size:24px_24px]">
         {messages.map((msg) => {
           const isModel = msg.role === 'model';
 
           return (
             <div
               key={msg.id}
-              className={`flex gap-3 sm:gap-4 max-w-[90%] sm:max-w-[85%] ${
+              className={`flex gap-3 sm:gap-4 max-w-[92%] sm:max-w-[85%] ${
                 isModel ? 'mr-auto' : 'ml-auto flex-row-reverse'
               }`}
             >
               {/* Avatar */}
               <div
-                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 font-bold shadow-2xs ${
+                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 font-bold border transition-transform shadow-[0_2px_8px_rgba(44,38,33,0.06)] ${
                   isModel
-                    ? 'bg-[#E8D5D0] text-[#BF6A4E] font-serif text-base'
-                    : 'bg-[#2C2621] text-white font-sans text-xs'
+                    ? 'bg-[#F5ECE7] border-[#E8D5D0] text-[#BF6A4E] font-serif text-base'
+                    : 'bg-[#2C2621] border-[#423932] text-amber-100 font-sans text-xs font-semibold tracking-wider'
                 }`}
               >
-                {isModel ? 'V' : 'ME'}
+                {isModel ? 'V' : 'YOU'}
               </div>
 
               {/* Message Content Block */}
-              <div className={`max-w-[420px] ${isModel ? 'text-left' : 'text-right'}`}>
-                <p className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#8C847F] mb-1.5">
-                  {isModel ? 'Vendel' : 'You'} • {msg.timestamp}
-                </p>
+              <div className={`max-w-[440px] ${isModel ? 'text-left' : 'text-right'}`}>
+                <div className={`flex items-center gap-1.5 text-[10px] font-sans uppercase tracking-[0.22em] text-[#8C847F] mb-1.5 ${isModel ? 'justify-start' : 'justify-end'}`}>
+                  {isModel && <span className="w-1.5 h-1.5 rounded-full bg-[#BF6A4E]/60 inline-block" />}
+                  <span>{isModel ? 'Vendel Bakery' : 'Customer'}</span>
+                  <span>•</span>
+                  <span>{msg.timestamp}</span>
+                </div>
 
                 <div
-                  className={`p-4 sm:p-5 text-sm sm:text-base leading-relaxed shadow-2xs ${
+                  className={`p-4 sm:p-5.5 text-sm sm:text-base leading-relaxed relative border transition-all ${
                     isModel
                       ? msg.isError
-                        ? 'bg-rose-50 text-rose-900 border border-rose-200'
-                        : 'bg-white border border-[#E5E2DB] text-[#2C2621] font-serif'
-                      : 'bg-[#BF6A4E] text-white font-serif italic'
+                        ? 'bg-rose-50/90 text-rose-950 border-rose-200/90 shadow-[0_4px_12px_rgba(225,29,72,0.06)] font-sans'
+                        : 'bg-white text-[#2C2621] border-[#E2DDD5] border-l-4 border-l-[#BF6A4E] font-serif shadow-[0_4px_16px_rgba(44,38,33,0.05)]'
+                      : 'bg-[#BF6A4E] text-white border-[#A8583D] border-r-4 border-r-[#2C2621] font-serif italic shadow-[0_4px_16px_rgba(191,106,78,0.2)]'
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -132,15 +135,18 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
 
         {/* Loading Indicator */}
         {isLoading && (
-          <div className="flex gap-4 mr-auto max-w-[85%]">
-            <div className="w-10 h-10 rounded-full bg-[#E8D5D0] text-[#BF6A4E] font-serif font-bold text-base flex items-center justify-center shrink-0">
+          <div className="flex gap-3 sm:gap-4 mr-auto max-w-[85%]">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#F5ECE7] border border-[#E8D5D0] text-[#BF6A4E] font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(44,38,33,0.06)]">
               V
             </div>
             <div>
-              <p className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#8C847F] mb-1.5">
-                Vendel • Typing...
-              </p>
-              <div className="p-4 bg-white border border-[#E5E2DB] text-[#2C2621] text-sm flex items-center gap-2 shadow-2xs">
+              <div className="flex items-center gap-1.5 text-[10px] font-sans uppercase tracking-[0.22em] text-[#8C847F] mb-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#BF6A4E] animate-ping" />
+                <span>Vendel Bakery</span>
+                <span>•</span>
+                <span>Crafting response</span>
+              </div>
+              <div className="p-4 bg-white border border-[#E2DDD5] border-l-4 border-l-[#BF6A4E] text-[#2C2621] text-sm flex items-center gap-3 shadow-[0_4px_16px_rgba(44,38,33,0.05)]">
                 <span className="font-serif italic text-[#8C847F]">Preparing response...</span>
                 <div className="flex gap-1 items-center">
                   <span className="w-1.5 h-1.5 bg-[#BF6A4E] rounded-full animate-bounce delay-100" />
