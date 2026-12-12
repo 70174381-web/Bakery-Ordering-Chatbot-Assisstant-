@@ -1,71 +1,124 @@
-# Vendel Bakes — AI Assistant
+<div align="center">
 
-An AI-powered assistant for **Vendel Bakes**, an artisanal confectionery brand — built in [Google AI Studio](https://ai.studio) as my first project for the [Girls Who Yap Fellowship](https://doradao.xyz/).
+# 🧁 Vendel Bakes — Bakery Ordering Chatbot 🥐
 
-🔗 **Live app:** [vendel-bakes-assistant.ai.studio](https://vendel-bakes-assistant.ai.studio/)
+### *Fresh from the oven, straight to your chat window.*
 
-## About
+[![Live Demo](https://img.shields.io/badge/🍰_Live_Demo-Visit_Vendel_Bakes-f4a6b8?style=for-the-badge)](https://bakery-ordering-chatbot-assisstant.vercel.app/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
+[![Made with Love](https://img.shields.io/badge/Made_with-💖_&_butter-ffd8a8?style=for-the-badge)](#)
 
-Vendel Bakes is a concept bakery brand, and this assistant is designed to represent it online — helping visitors explore the menu, answer questions about the bakes, and get a feel for the brand's voice and personality through conversation.
+</div>
 
-This project was built to practice turning a prompt into a real, deployable product: defining a brand persona, shaping how the assistant talks to customers, and iterating quickly rather than over-planning the first draft.
+---
 
-## Features
+## 🍪 About
 
-- Conversational AI assistant themed around the Vendel Bakes brand, handling real-time order conversations
-- Structured order extraction — the assistant parses chat conversations into structured order data
-- Order tickets, receipt modals, and an admin portal for managing incoming orders
-- Automatic pickup scheduling via Google Calendar
-- Emailed order receipts via Gmail
-- Auto-generated kitchen prep lists via Google Tasks
-- Order export to a master spreadsheet via Google Sheets
-- Google sign-in for admin access
+**Vendel Bakes** is an artisanal confectionery with a friendly little chatbot assistant that helps you order your favourite treats. No clunky menus, no confusing forms. Just chat, pick your goodies, and let the bakery do the rest!
 
-## Tech Stack
+👉 **[Try it live here!](https://bakery-ordering-chatbot-assisstant.vercel.app/)**
 
-Built as a modern full-stack TypeScript application.
+## ✨ Features
 
-**Languages**
-- **TypeScript** — 100% of the codebase, both frontend components and backend server routes
-- **HTML5 & CSS3** — document structure, styled with Tailwind CSS
-- **JSON** — metadata, Firebase blueprint declarations (`firebase-blueprint.json`), and structured AI order-extraction payloads
+- 💬 **Chat-based ordering**: tell the assistant what you're craving
+- 🎂 **Browse the menu** of cakes, pastries, cookies and more
+- 🛒 **Build your order** conversationally, add, remove and tweak items
+- 📱 **Responsive design** that looks sweet on phones, tablets and desktops
+- ⚡ **Fast and lightweight**, hosted on Vercel
 
-**Frontend**
-- **React 18** — component-based UI powering the chat, order tickets, modals, and admin portal
-- **Vite** — frontend build tool and dev server
-- **Tailwind CSS (v4)** — utility-first styling, custom typography, warm neutral editorial theme
-- **Lucide React** — icon set used across navigation, receipt modal actions, and status badges
+## 🛠️ Tech Stack
 
-**Backend & Cloud**
-- **Node.js + Express** (`server.ts`) — backend server running on Cloud Run, proxying AI and OAuth API calls securely
-- **Firebase Web SDK** — Firestore for persistent cloud order storage, Firebase Authentication for admin Google sign-in
-- **Google Gemini API** (`@google/genai`, Gemini 3.6 Flash) — real-time conversational order processing and structured JSON order extraction
-- **Google Workspace REST APIs**:
-  - Google Calendar API — automatic pickup scheduling & reminders
-  - Gmail API — formatted order receipt emails
-  - Google Tasks API — automated kitchen baking prep lists
-  - Google Sheets API — exporting orders to master spreadsheets
+| Layer | Tools |
+|-------|-------|
+| 🎨 Frontend | HTML, CSS, JavaScript |
+| 🤖 Chatbot | AI-powered assistant |
+| 🚀 Hosting | Vercel |
 
-## Getting Started
+> 🧂 *Pinch of salt: update this table with the exact frameworks and libraries you used (React, Next.js, OpenAI, Claude API, etc.)!*
+
+## 🍰 Getting Started
+
+Want to bake this project in your own kitchen? Here's the recipe:
 
 ```bash
-# clone the repo
-git clone https://github.com/<your-username>/vendel-bakes-assistant.git
-cd vendel-bakes-assistant
+# 1. Clone the repo
+git clone https://github.com/70174381-web/<your-repo-name>.git
 
-# install dependencies
+# 2. Step inside
+cd <your-repo-name>
+
+# 3. Install dependencies
 npm install
 
-# run locally
+# 4. Add your environment variables
+cp .env.example .env
+# then add your API key(s) inside .env
+
+# 5. Start the oven
 npm run dev
 ```
 
-> Add any required environment variables (Gemini API key, Firebase config, Google Workspace OAuth credentials) to a `.env` file before running.
+Then open **http://localhost:3000** and say hello to the bakery bot! 👋
 
-## About the Fellowship
+## 🔑 Environment Variables
 
-This project was built during the first session of the **Girls Who Yap Fellowship** (GWY x DoraDAO) — a women-first, community-led program pairing hands-on AI building with public storytelling.
+| Variable | Description |
+|----------|-------------|
+| `API_KEY` | Your chatbot / AI provider key |
 
-## License
+## 📁 Project Structure
 
-![LICENSE](https://github.com/70174381-web/Bakery-Ordering-Chatbot-Assisstant-/blob/main/LICENSE)
+```
+🍞 your-repo-name/
+├── 📂 public/        # Static assets (images, icons)
+├── 📂 src/           # Source code
+├── 📄 .env.example   # Example environment variables
+├── 📄 package.json
+└── 📄 README.md      # You are here! 🎀
+```
+
+## 🚀 Deployment
+
+This project is deployed on **Vercel**. To deploy your own:
+
+1. Push your code to GitHub
+2. Import the repo on [Vercel](https://vercel.com/new)
+3. Add your environment variables
+4. Hit **Deploy** and enjoy! 🎉
+
+## 🗺️ Roadmap
+
+- [ ] 🎁 Custom cake orders with messages
+- [ ] 💳 Online payments
+- [ ] 📦 Order tracking
+- [ ] 🌍 Multi-language support
+- [ ] ⭐ Customer reviews
+
+## 🤝 Contributing
+
+Contributions are welcome and appreciated! Found a bug or have a delicious idea?
+
+1. 🍴 Fork the project
+2. 🌱 Create your feature branch (`git checkout -b feature/yummy-feature`)
+3. 💾 Commit your changes (`git commit -m 'Add some yummy feature'`)
+4. 📤 Push to the branch (`git push origin feature/yummy-feature`)
+5. 🎈 Open a Pull Request
+
+## 📜 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+## 💌 Contact
+
+Made with 💖 by **[@70174381-web](https://github.com/70174381-web)**
+
+- 🐙 GitHub: [@70174381-web](https://github.com/70174381-web)
+- 📧 Email: [vendelduver17@gmail.com](mailto:vendelduver17@gmail.com)
+
+---
+
+<div align="center">
+
+### 🧁 If you liked this project, give it a ⭐ and treat yourself to a cupcake! 🧁
+
+</div>
